@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday 登機證邀請卡</title>
+<meta name="claude:search" content="A birthday party invitation that opens like a trading card pack. Swipe across the top of the foil pack or tap it to tear it open, and a boarding-pass style invitation card flips out with confetti and a holographic shine. Buttons below open the venue on a map, add the event to a calendar, or replay the opening.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#1F2A44;--cream:#F3EAD8;--mustard:#E0A526;--coral:#E8735A;--teal:#6FC2C0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;background:var(--navy);color:var(--cream);font:16px/1.55 'Noto Sans TC',sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 12px}
+button,a{font:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.dots i{position:fixed;border-radius:4px;opacity:.9;pointer-events:none}
+#stage{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:40px}
+#wrap{position:relative;width:min(300px,76vw);aspect-ratio:300/430}
+#pack{position:absolute;inset:0;border:0;padding:0;border-radius:10px;cursor:grab;touch-action:none;color:var(--cream);background:none;transform-origin:50% 90%;will-change:transform}
+#pack:focus-visible{outline:3px solid var(--mustard);outline-offset:4px}
+.foil{background:linear-gradient(135deg,#2b3a63 0%,#1b2440 30%,#43578c 48%,#1b2440 62%,#34477a 80%,#1b2440 100%);background-size:200% 200%;animation:foil 4s ease-in-out infinite alternate}
+@keyframes foil{to{background-position:100% 100%}}
+.body{position:absolute;inset:58px 0 0;border-radius:0 0 10px 10px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.08);overflow:hidden}
+.crimp{position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 2px,rgba(255,255,255,0) 2px 7px),#2a3858}
+.body .crimp{bottom:0}
+.strip{position:absolute;left:0;right:0;top:0;height:60px;border-radius:10px 10px 0 0;overflow:hidden;will-change:transform,clip-path}
+.strip .crimp{top:0}
+.strip span{position:absolute;right:12px;bottom:10px;font:700 12px 'Space Mono',monospace;letter-spacing:2px;color:var(--mustard)}
+#flap{filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));clip-path:inset(0 100% 0 0)}
+.tear{position:absolute;left:0;right:0;top:58px;border-top:2px dashed rgba(243,234,216,.45)}
+#rip{position:absolute;left:0;top:54px;height:10px;width:0;pointer-events:none;display:flex;flex-direction:column}
+#rip .zz{height:3px;background:linear-gradient(135deg,#e4e9f4 25%,transparent 25%) -3px 0/6px 6px,linear-gradient(225deg,#e4e9f4 25%,transparent 25%) -3px 0/6px 6px}
+#rip .dn{transform:scaleY(-1)}
+#rip .gap{flex:1;background:#fff4cf;box-shadow:0 0 calc(6px + 22px*var(--p,0)) calc(2px*var(--p,0)) rgba(255,214,120,.9)}
+.face-pk{position:absolute;inset:58px 0 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 18px;text-align:center;pointer-events:none}
+.badge{width:96px;height:96px;border-radius:50%;background:var(--mustard);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(224,165,38,.25)}
+.pk-title{font:900 clamp(30px,10vw,40px)/1.05 'Noto Serif TC',serif;color:var(--cream);margin:6px 0 0}
+.pk-sub{font:700 13px 'Space Mono',monospace;letter-spacing:2px;color:var(--mustard)}
+.ed{font:400 12px/1.7 'Space Mono',monospace;letter-spacing:1.5px;color:var(--cream);border-top:1px solid rgba(243,234,216,.3);padding-top:10px;margin-top:4px}
+.guide{position:absolute;left:0;top:48px;width:46px;height:46px;pointer-events:none;transition:opacity .25s;animation:swipe 2.4s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45));z-index:3}
+@keyframes swipe{0%{transform:translateX(4px) translateY(6px);opacity:0}12%{transform:translateX(4px) translateY(0);opacity:1}72%{transform:translateX(calc(min(300px,76vw) - 58px));opacity:1}88%,100%{transform:translateX(calc(min(300px,76vw) - 58px)) translateY(-6px);opacity:0}}
+#pack.dragging .guide,#pack.torn .guide{visibility:hidden}
+#mouth{position:absolute;left:12%;right:12%;bottom:calc(100% - 60px);height:340px;overflow:hidden;pointer-events:none}
+#peek{position:absolute;left:0;right:0;bottom:0;height:300px;border-radius:12px;background:repeating-linear-gradient(45deg,#24315a 0 14px,#1b2440 14px 28px);box-shadow:0 0 0 3px var(--mustard),0 0 30px rgba(255,214,120,.6);transform:translateY(105%);display:grid;place-items:center;font:700 48px 'Space Mono',monospace;color:var(--mustard);letter-spacing:6px}
+#glow{position:absolute;left:-20%;right:-20%;top:-60px;height:140px;background:radial-gradient(closest-side,rgba(255,236,170,.95),rgba(255,214,120,.35) 55%,transparent);opacity:0;pointer-events:none;mix-blend-mode:screen}
+.hint{margin:0;font-size:15px;color:rgba(243,234,216,.85);text-align:center;transition:opacity .3s}
+body.opening .hint{opacity:0}
+body.opening{overflow:hidden}
+</style>
+<div id="stage">
+<div id="wrap">
+<div id="mouth" aria-hidden="true"><div id="peek">0118</div></div>
+<button id="pack" type="button" aria-label="撕開卡包，打開邀請卡">
+<div class="body foil"><div class="crimp"></div></div>
+<div class="face-pk">
+<div class="badge"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
+<p class="pk-title">Happy<br>Birthday</p>
+<span class="pk-sub">BOARDING PASS · 0118</span>
+<span class="ed">LIMITED EDITION · 1/16<br>BIRTHDAY EDITION · 1/18</span>
+</div>
+<div class="strip foil" id="stay"><div class="crimp"></div><span>TEAR →</span></div>
+<div class="strip foil" id="flap"><div class="crimp"></div><span>TEAR →</span></div>
+<div class="tear"></div>
+<div id="rip"><i class="zz"></i><i class="gap"></i><i class="zz dn"></i></div>
+<div id="glow"></div>
+<svg class="guide" viewBox="0 0 24 24" fill="#F3EAD8" stroke="#1F2A44" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15V4a2 2 0 0 1 4 0v5.5a2 2 0 0 1 4 0v.5a2 2 0 0 1 3 1z"/><path d="M11 9.5V12M15 10v2M18 11v1" fill="none"/></svg>
+</button>
+</div>
+<p class="hint">手指按住卡包上緣，由左往右滑到底撕開</p>
+</div>
+
+<style>
+#reveal{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+.persp{perspective:1600px}
+#flip{position:relative;transform-style:preserve-3d}
+#flip.in{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(80px) scale(.45) rotateY(180deg);opacity:0}15%{opacity:1}65%{transform:translateY(-8px) scale(1.03) rotateY(-12deg)}to{transform:none}}
+.side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.back{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#24315a 0 14px,#1b2440 14px 28px);display:grid;place-items:center;font:700 64px 'Space Mono',monospace;color:var(--mustard);letter-spacing:8px}
+#card{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
+.holo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 22%,rgba(255,90,190,.24) 36%,rgba(90,230,255,.24) 46%,rgba(255,240,100,.24) 56%,transparent 70%);background-size:300% 300%;background-position:var(--mx,10%) var(--my,10%);mix-blend-mode:overlay;animation:sheen 5s ease-in-out infinite alternate}
+#slot.touching .holo{animation:none}
+@keyframes sheen{from{background-position:0% 0%}to{background-position:100% 100%}}
+.rot{display:none;font-size:14px;color:rgba(243,234,216,.75);margin:0}
+body.portrait .rot{display:block}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;animation:fade .5s 1.1s both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.btns a,.btns button{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:999px;border:0;text-decoration:none;font-weight:700;cursor:pointer}
+.b1{background:var(--mustard);color:var(--navy)}.b2{background:var(--teal);color:var(--navy)}.b3{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px rgba(243,234,216,.6)}
+.btns a:focus-visible,.btns button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+<div id="reveal" hidden>
+<div class="persp"><div id="slot"><div id="flip">
+<div class="side back" aria-hidden="true">0118</div>
+<div class="side front">
+<div id="card" role="img" aria-label="邀請卡：Happy Birthday。1 月 16 日星期六 18:30 登機，地點寓曰 Cafe' Bar，台北市大安區市民大道四段 34 號，近捷運忠孝復興站。喝酒不開車，歡迎攜伴參加。">
+<div style="position: relative; width: 1280px; height: 720px; box-sizing: border-box; background: #1F2A44; padding: 44px 48px; display: flex; font-family: 'Noto Sans TC', sans-serif; color: #1F2A44; overflow: hidden; line-height: normal">
+<div style="position: absolute; left: 18px; top: 22px; width: 14px; height: 14px; border-radius: 50%; background: #E8735A"></div>
+<div style="position: absolute; left: 300px; top: 14px; width: 22px; height: 8px; border-radius: 4px; background: #E0A526; transform: rotate(-20deg)"></div>
+<div style="position: absolute; left: 640px; top: 18px; width: 10px; height: 10px; border-radius: 50%; background: #6FC2C0"></div>
+<div style="position: absolute; right: 120px; top: 12px; width: 20px; height: 8px; border-radius: 4px; background: #E8735A; transform: rotate(25deg)"></div>
+<div style="position: absolute; left: 150px; bottom: 16px; width: 20px; height: 8px; border-radius: 4px; background: #6FC2C0; transform: rotate(15deg)"></div>
+<div style="position: absolute; left: 520px; bottom: 20px; width: 12px; height: 12px; border-radius: 50%; background: #E0A526"></div>
+<div style="position: absolute; right: 40px; bottom: 18px; width: 14px; height: 14px; border-radius: 50%; background: #E8735A"></div>
+<div style="position: absolute; left: 14px; top: 380px; width: 8px; height: 20px; border-radius: 4px; background: #E0A526; transform: rotate(30deg)"></div>
+
+<div style="position: relative; flex: 1; background: #F3EAD8; border-radius: 18px 0 0 18px; padding: 30px 40px 26px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="position: absolute; right: 44px; top: 30px; width: 124px; height: 124px; border-radius: 50%; border: 4px solid #E8735A; color: #D0583F; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-14deg); font-family: 'Space Mono', monospace; font-weight: 700">
+<span style="font-size: 13px; letter-spacing: 2px">★ VIP ★</span>
+<span style="font-size: 30px; line-height: 1.1">HBD!</span>
+<span style="font-size: 12px; letter-spacing: 2px">2027</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; font-family: 'Space Mono', monospace; font-size: 14px; letter-spacing: 4px; color: #6b5a3e">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+<span>BOARDING PASS</span>
+</div>
+<div style="margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 84px; line-height: 1; letter-spacing: -1px">Happy Birthday</div>
+<div style="display: flex; align-items: flex-start; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px; width: 230px"><span style="font-weight: 700; line-height: 1; color: #8a7a5c; font-family: 'Space Mono', monospace; font-size: 64px">TPE</span><span style="color: #6b5a3e; font-size: 15px">01.16 台北<br>寓曰集合</span></div>
+<div style="flex: 1; display: flex; align-items: center; gap: 10px; padding-top: 24px">
+<div style="flex: 1; border-top: 3px dashed #c9b991"></div>
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E8735A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate(45deg)"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+<div style="flex: 1; border-top: 3px dashed #c9b991"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; width: 230px; align-items: flex-end; text-align: right">
+<span style="font-family: 'Space Mono', monospace; font-weight: 700; font-size: 64px; line-height: 1">PETER</span>
+<span style="font-size: 15px; font-weight: 700">壽星<br>生日快樂</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 14px 0; border-top: 1.5px solid #ddd0b0; border-bottom: 1.5px solid #ddd0b0">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #6b5a3e">BIRTHDAY</span><span style="font-family: 'Space Mono', monospace; font-weight: 700; font-size: 21px">0118</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #6b5a3e">DATE</span><span style="font-weight: 700; font-size: 21px">01.16（六）</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #6b5a3e">BOARDING</span><span style="font-family: 'Space Mono', monospace; font-weight: 700; font-size: 21px">18:30</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #6b5a3e">GATE</span><span style="font-weight: 700; font-size: 21px">寓曰 Cafe' Bar</span></div>
+</div>
+<span style="font-size: 16px; color: #3d4760; font-weight: 500">詳細地點：<br>台北市大安區市民大道四段 34 號（近捷運忠孝復興站）</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 16px; font-weight: 500"><span style="background: #F6C9BC; border-radius: 999px; padding: 6px 16px">喝酒不開車</span><span style="background: #BFE3E1; border-radius: 999px; padding: 6px 16px">歡迎攜伴參加</span><span style="background: #F3D98E; border-radius: 999px; padding: 6px 16px">幸運之人生日</span></div>
+<svg width="150" height="32" viewBox="0 0 150 36" preserveAspectRatio="none" aria-hidden="true"><g fill="#1F2A44"><rect x="0" width="3" height="36"/><rect x="6" width="1.5" height="36"/><rect x="10" width="4" height="36"/><rect x="17" width="1.5" height="36"/><rect x="21" width="2" height="36"/><rect x="26" width="5" height="36"/><rect x="34" width="1.5" height="36"/><rect x="38" width="3" height="36"/><rect x="44" width="1.5" height="36"/><rect x="48" width="4" height="36"/><rect x="55" width="2" height="36"/><rect x="60" width="1.5" height="36"/><rect x="64" width="5" height="36"/><rect x="72" width="2" height="36"/><rect x="77" width="1.5" height="36"/><rect x="81" width="3" height="36"/><rect x="87" width="4" height="36"/><rect x="94" width="1.5" height="36"/><rect x="98" width="2" height="36"/><rect x="103" width="5" height="36"/><rect x="111" width="1.5" height="36"/><rect x="115" width="3" height="36"/><rect x="121" width="2" height="36"/><rect x="126" width="4" height="36"/><rect x="133" width="1.5" height="36"/><rect x="137" width="3" height="36"/><rect x="143" width="2" height="36"/><rect x="147" width="3" height="36"/></g></svg>
+</div>
+</div>
+
+<div style="position: relative; width: 0; border-left: 3px dashed #1F2A44">
+<div style="position: absolute; left: -20px; top: -20px; width: 38px; height: 38px; border-radius: 50%; background: #1F2A44"></div>
+<div style="position: absolute; left: -20px; bottom: -20px; width: 38px; height: 38px; border-radius: 50%; background: #1F2A44"></div>
+</div>
+
+<div style="width: 270px; background: #E0A526; border-radius: 0 18px 18px 0; padding: 30px 28px 26px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; font-family: 'Space Mono', monospace">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 13px; letter-spacing: 3px; font-weight: 700">BOARDING PASS</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 16px; letter-spacing: 2px">TIME FLIES,</span>
+<span style="font-weight: 700; font-size: 56px; line-height: 1.02">ALL<br>ABOARD</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px">
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; letter-spacing: 2px">PASSENGER</span><span style="font-weight: 700; font-size: 20px">BEST FRIEND</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; letter-spacing: 2px">SEAT</span><span style="font-weight: 700; font-size: 20px">VIP</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; letter-spacing: 2px">BOARDING</span><span style="font-weight: 700; font-size: 20px">18:30</span></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end"><span style="font-size: 13px; letter-spacing: 2px">No. 0118</span></div>
+</div>
+</div>
+</div>
+<div class="holo"></div>
+</div>
+</div></div></div>
+<p class="rot">橫放手機，看得更清楚</p>
+<div class="btns">
+<a class="b1" id="map" href="#">Google Maps 導航</a>
+<a class="b2" id="cal" href="#">加入行事曆</a>
+<button class="b3" id="again" type="button">再開一次</button>
+</div>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+const pack=$('#pack'),stage=$('#stage'),reveal=$('#reveal'),slot=$('#slot'),card=$('#card'),flip=$('#flip'),fx=$('#fx');
+const flap=$('#flap'),stay=$('#stay'),rip=$('#rip'),glow=$('#glow'),peek=$('#peek');
+const place="寓曰 Cafe' Bar Restaurant 台北市大安區市民大道四段34號";
+$('#map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place);
+$('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Happy Birthday｜得瑋來台北 × Peter 生日聚餐')+'&dates=20270116T183000/20270116T203000&ctz=Asia/Taipei&location='+encodeURIComponent(place)+'&details='+encodeURIComponent('18:30 登機（集合），喝酒不開車，歡迎攜伴參加。');
+['#map','#cal'].forEach(s=>{$(s).target='_blank';$(s).rel='noopener'});
+
+const dots=[[4,6,'#E8735A',12,12,0],[88,4,'#E0A526',20,7,-20],[50,3,'#6FC2C0',9,9,0],[94,92,'#E8735A',13,13,0],[8,90,'#6FC2C0',20,7,15],[3,50,'#E0A526',7,18,30],[96,48,'#6FC2C0',9,9,0],[30,96,'#E0A526',10,10,0]];
+const dw=document.createElement('div');dw.className='dots';dw.setAttribute('aria-hidden','true');
+dw.innerHTML=dots.map(([x,y,c,w,h,r])=>`<i style="left:${x}%;top:${y}%;width:${w}px;height:${h}px;background:${c};transform:rotate(${r}deg);${w===h?'border-radius:50%':''}"></i>`).join('');
+document.body.prepend(dw);
+
+function fit(){
+  const vw=innerWidth,vh=innerHeight,portrait=vw<vh&&vw<760;
+  const s=portrait?Math.min(vw*0.9/720,vh*0.7/1280):Math.min(vw*0.92/1280,vh*0.72/720,1);
+  const W=(portrait?720:1280)*s,H=(portrait?1280:720)*s;
+  slot.style.width=flip.style.width=W+'px';slot.style.height=flip.style.height=H+'px';
+  card.style.transform=portrait?`translate(${720*s}px,0) rotate(90deg) scale(${s})`:`scale(${s})`;
+  document.body.classList.toggle('portrait',portrait);
+}
+const ro=new ResizeObserver(fit);ro.observe(document.documentElement);fit();
+
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(_){}};
+const ease=t=>1-Math.pow(1-t,3);
+function tween(ms,fn,done){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms);fn(ease(k),k);k<1?requestAnimationFrame(f):done&&done()})(t0)}
+
+// tear state: how far the cut has run (never heals), where the finger aims, how far the torn flap is lifted
+let x0=0,base=0,opened=false,dragging=false,dir=0,torn=0,aim=0,shown=0,lift=0,liftAim=0,lastX=0,lastT=0,vel=0,tilt=0,lastBuzz=0,raf=0;
+function draw(){
+  const w=pack.clientWidth;
+  shown+=(Math.max(torn,aim)-shown)*0.35;
+  lift+=(liftAim-lift)*0.18;
+  tilt+=((dragging?Math.max(-2,Math.min(2,vel*0.4)):0)-tilt)*0.15;
+  const p=shown,pc=p*100,L=dir<0;
+  stay.style.clipPath=L?`inset(0 ${pc}% 0 0)`:`inset(0 0 0 ${pc}%)`;
+  flap.style.clipPath=L?`inset(0 0 0 ${100-pc}%)`:`inset(0 ${100-pc}% 0 0)`;
+  flap.style.transformOrigin=L?`${100-pc}% 100%`:`${pc}% 100%`;
+  const ang=(4+26*p)*lift, d=L?-1:1;
+  flap.style.transform=`translateY(${-3*lift}px) rotate(${d*ang}deg) skewX(${d*-4*lift*p}deg)`;
+  rip.style.width=pc+'%';rip.style.left=L?'auto':'0';rip.style.right=L?'0':'auto';rip.style.setProperty('--p',p.toFixed(3));
+  glow.style.opacity=(p*0.55).toFixed(3);
+  pack.style.transform=`rotate(${tilt}deg) scale(${dragging?0.985:1})`;
+  if(p-lastBuzz>0.07){buzz(6);lastBuzz=p}
+  if(!opened&&torn>0.8&&shown>0.76){detach();return}
+  const busy=dragging||Math.abs(shown-Math.max(torn,aim))>0.002||Math.abs(lift-liftAim)>0.003||Math.abs(tilt)>0.05;
+  raf=busy?requestAnimationFrame(draw):0;
+}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+
+pack.addEventListener('pointerdown',e=>{
+  if(opened)return;dragging=true;liftAim=1;lastX=x0=e.clientX;base=torn;lastT=performance.now();vel=0;
+  pack.classList.add('dragging');try{pack.setPointerCapture(e.pointerId)}catch(_){}
+  kick();
+});
+pack.addEventListener('pointermove',e=>{
+  if(!dragging||opened)return;
+  const r=pack.getBoundingClientRect(),now=performance.now();
+  vel=(e.clientX-lastX)/Math.max(8,now-lastT)*16;lastX=e.clientX;lastT=now;
+  if(!dir){if(Math.abs(e.clientX-x0)<6)return;dir=e.clientX>x0?1:-1;x0=e.clientX;base=torn}
+  aim=Math.max(0,Math.min(1,base+(e.clientX-x0)*dir/r.width));
+  if(aim>torn)torn=aim;
+  kick();
+});
+function release(){
+  if(!dragging)return;dragging=false;aim=0;liftAim=torn>0?0.35:0;vel=0;
+  pack.classList.remove('dragging');if(torn>0)pack.classList.add('torn');kick();
+}
+pack.addEventListener('pointerup',release);
+pack.addEventListener('pointercancel',release);
+pack.addEventListener('click',e=>{if(e.detail===0)open()});
+
+function detach(){
+  opened=true;dragging=false;cancelAnimationFrame(raf);raf=0;buzz(30);
+  document.body.classList.add('opening');pack.classList.add('torn');
+  stay.style.visibility='hidden';flap.style.clipPath='none';flap.style.transformOrigin='50% 50%';
+  rip.style.width='100%';rip.style.left='0';rip.style.right='0';
+  const d=dir<0?-1:1;let x=0,y=-4,r=d*14,vx=d*(5+Math.min(10,Math.abs(vel))),vy=-7,vr=d*7,a=1;
+  (function fly(){vy+=0.55;x+=vx;y+=vy;r+=vr;a-=0.022;flap.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`;flap.style.opacity=Math.max(0,a);if(a>0)requestAnimationFrame(fly)})();
+  tween(260,k=>{pack.style.transform=`scale(${1+0.05*Math.sin(k*Math.PI)})`;glow.style.opacity=0.55+0.45*k});
+  setTimeout(()=>tween(620,k=>{peek.style.transform=`translateY(${105-62*k}%)`}),200);
+  setTimeout(()=>tween(520,(k)=>{pack.style.transform=`translateY(${k*70}vh) rotate(${-6*k}deg)`;pack.style.opacity=1-k;glow.style.opacity=1-k}),780);
+  setTimeout(show,1150);
+}
+function show(){
+  stage.hidden=true;reveal.hidden=false;fit();
+  flip.classList.remove('in');void flip.offsetWidth;flip.classList.add('in');
+  setTimeout(confetti,520);
+}
+function open(){if(opened)return;opened=true;stage.hidden=true;reveal.hidden=false;fit();if(!rm.matches){flip.classList.add('in');setTimeout(confetti,520)}}
+function reset(){
+  opened=false;dragging=false;dir=0;torn=aim=shown=lift=liftAim=tilt=vel=lastBuzz=0;
+  document.body.classList.remove('opening');pack.classList.remove('torn','dragging');
+  for(const el of [pack,flap,stay,peek,glow])el.removeAttribute('style');
+  rip.style.width='0';reveal.hidden=true;stage.hidden=false;flip.classList.remove('in');
+  draw();pack.focus();
+}
+$('#again').addEventListener('click',reset);
+
+slot.addEventListener('pointermove',e=>{
+  const r=slot.getBoundingClientRect();slot.classList.add('touching');
+  slot.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+  slot.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+});
+slot.addEventListener('pointerleave',()=>slot.classList.remove('touching'));
+
+function confetti(){
+  if(rm.matches)return;
+  const ctx=fx.getContext('2d'),dpr=devicePixelRatio||1;
+  fx.width=innerWidth*dpr;fx.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const r=slot.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*0.3;
+  const cols=['#E0A526','#E8735A','#6FC2C0','#F3EAD8'];
+  const ps=Array.from({length:140},()=>{const a=Math.random()*Math.PI*2,v=4+Math.random()*7;return{x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,w:6+Math.random()*6,h:3+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.random()*4|0]}});
+  const t0=performance.now();
+  (function step(t){
+    const k=(t-t0)/2600;ctx.clearRect(0,0,innerWidth,innerHeight);
+    if(k>=1)return;
+    ctx.globalAlpha=Math.max(0,1-k*k);
+    for(const p of ps){p.vy+=0.22;p.vx*=0.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()}
+    requestAnimationFrame(step);
+  })(t0);
+}
+draw();
+if(rm.matches)open();
+}
+</script>
+</body>
+</html>
